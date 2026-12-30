@@ -1,0 +1,42 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Credenciales exportadas de n8n (nunca subirlas)
+credentials/
+*credential*.json
+
+# Datos internos de n8n
+.n8n/
+n8n_data/
+data/
+*.sqlite
+*.sqlite-*
+binaryData/
+
+# Ajustes locales de Docker
+docker-compose.override.yml
+compose.override.yml
+
+# Backups y archivos temporales
+backups/
+*.bak
+*.dump
+*.sql.gz
+*.tmp
+*.log
+logs/
+
+# Node (por si se agregan nodos personalizados)
+node_modules/
+dist/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

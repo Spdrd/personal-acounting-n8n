@@ -1,0 +1,20 @@
+name: personal-acounting-n8n
+
+services:
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-2.49.9}
+    restart: unless-stopped
+    ports:
+      # Solo accesible desde este equipo
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Falta N8N_ENCRYPTION_KEY en .env}
+      GENERIC_TIMEZONE: ${TIMEZONE:-UTC}
+      TZ: ${TIMEZONE:-UTC}
+      WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/workflows
+
+volumes:
+  n8n_data:
